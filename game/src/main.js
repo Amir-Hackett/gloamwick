@@ -94,7 +94,7 @@ function drawTitleBackdropForMap() {
 function announce() {
   const game = holder.game;
   const text = game.screen === 'combat'
-    ? `Turn ${game.combat.turn}. HP ${game.combat.player.hp}. Energy ${game.combat.energy.current}. ${game.combat.piles.hand.length} cards in hand.`
+    ? `Turn ${game.combat.turn}. HP ${game.combat.player.hp}. Energy ${game.combat.energy.current}. ${game.combat.piles.hand.length} cards in hand.${game.confirmEnd ? ' End turn with energy left? E to confirm, Escape to keep playing.' : ''}`
     : `${game.screen}.`;
   if (status.textContent !== text) status.textContent = text;
 }
