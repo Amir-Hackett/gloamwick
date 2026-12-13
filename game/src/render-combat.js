@@ -10,7 +10,7 @@ import { whyCardIsBlocked } from './combat-turn.js';
 import { drawCard, drawPile } from './render-cards.js';
 import { HAND_CARD_W } from './hand-layout.js';
 import { drawMapStrip } from './render-map.js';
-import { charmDefs } from './relics.js';
+import { charmDefs } from './charms.js';
 
 export const GROUND_Y = 452;
 export const PLAYER_X = 220;

@@ -8,7 +8,7 @@ import { generateRunMap, reachableRooms } from './run-map.js';
 import { encounterFor } from './enemy-roster.js';
 import { startCombat, playCard, endPlayerTurn, endingWouldWasteEnergy } from './combat-turn.js';
 import { rollFightReward } from './card-rewards.js';
-import { STARTING_CHARM, triggerCharms, rollNewCharm } from './relics.js';
+import { STARTING_CHARM, triggerCharms, rollNewCharm } from './charms.js';
 import { BASE_ENERGY } from './energy.js';
 import { WHISPERS, healAtRest, upgradeCard, stockShop, buyShopCard, buyShopCharm, removeCardForGold, gainCharm } from './room-events.js';
 

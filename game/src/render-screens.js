@@ -5,7 +5,7 @@ import { cardStats, makeCard, cardCount } from './card-library.js';
 import { drawCard, CARD_W, CARD_H } from './render-cards.js';
 import { drawTopBar } from './render-combat.js';
 import { drawKeeper } from './fighter-art.js';
-import { CHARMS, charmDefs } from './relics.js';
+import { CHARMS, charmDefs } from './charms.js';
 import { restHealAmount, REMOVE_PRICE } from './room-events.js';
 
 function backdrop(ctx) {

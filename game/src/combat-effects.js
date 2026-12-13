@@ -5,7 +5,7 @@ import { addStatus, incomingHitDamage, outgoingHitDamage, takeDamage } from './s
 import { addBreakDamage } from './enemy-intents.js';
 import { drawCards } from './deck-piles.js';
 import { gainEnergy } from './energy.js';
-import { charmBonus, triggerCharms } from './relics.js';
+import { charmBonus, triggerCharms } from './charms.js';
 
 export function pushEvent(combat, event) {
   combat.events.push({ beat: combat.beat, ...event });

@@ -1,7 +1,7 @@
 // What a won fight pays: gold, a pick of one card out of three (or none), and from an elite or
 // the boss, a charm. Rarer cards turn up more often deeper on the road and after elites.
 import { rewardPoolByRarity } from './card-library.js';
-import { rollNewCharm } from './relics.js';
+import { rollNewCharm } from './charms.js';
 
 /** Three different card ids to choose from. */
 export function offerCardChoices(random, roomKind, row) {

@@ -1,7 +1,7 @@
 // The non-fight rooms: the rest site (heal or temper a card), the shop (cards, a charm, a card
 // burned away for gold) and Whispers, short choices with a price.
 import { makeCard, rewardPoolByRarity } from './card-library.js';
-import { CHARMS, rollNewCharm, triggerCharms } from './relics.js';
+import { CHARMS, rollNewCharm, triggerCharms } from './charms.js';
 
 export const REST_HEAL_SHARE = 0.3;
 export const REMOVE_PRICE = 60;

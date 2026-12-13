@@ -7,7 +7,7 @@ import { createEnergy, refillEnergy, canAfford, spendEnergy } from './energy.js'
 import { ENEMIES } from './enemy-roster.js';
 import { chooseNextIntent } from './enemy-intents.js';
 import { cardStats } from './card-library.js';
-import { charmBonus, triggerCharms } from './relics.js';
+import { charmBonus, triggerCharms } from './charms.js';
 import { livingEnemies, pushEvent, resolveCardEffects } from './combat-effects.js';
 
 export const HAND_SIZE = 5;
