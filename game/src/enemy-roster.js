@@ -11,7 +11,7 @@ export const ENEMIES = {
   },
   wisp: {
     name: 'Gutter Wisp', hp: [13, 16], body: 'wisp', color: '#7fd4ff',
-    moves: { chill: { type: 'hex', status: 'crack', amount: 2, n: 0 }, prick: { type: 'attack', n: 5 } },
+    moves: { chill: { type: 'hex', status: 'crack', amount: 1, n: 0 }, prick: { type: 'attack', n: 5 } },
     pick: 'cycle', cycle: ['chill', 'prick', 'prick'],
   },
   imp: {
@@ -40,10 +40,10 @@ export const ENEMIES = {
     pick: 'weighted', weights: [['spear', 3], ['glare', 2], ['guard', 2]],
   },
   bell: {
-    name: 'The Unlit Bell', hp: [140, 140], body: 'bell', color: '#c9a45c', boss: true,
+    name: 'The Unlit Bell', hp: [130, 130], body: 'bell', color: '#c9a45c', boss: true,
     moves: {
-      knell: { type: 'attack', n: 8, hits: 2 }, hours: { type: 'rage', n: 3, block: 15 }, great: { type: 'charge', n: 42, brk: 26 },
-      hum: { type: 'hex', status: 'hush', amount: 2, n: 7 }, crack: { type: 'hex', status: 'crack', amount: 2, n: 10 },
+      knell: { type: 'attack', n: 7, hits: 2 }, hours: { type: 'rage', n: 2, block: 12 }, great: { type: 'charge', n: 30, brk: 18 },
+      hum: { type: 'hex', status: 'hush', amount: 2, n: 6 }, crack: { type: 'hex', status: 'crack', amount: 1, n: 8 },
     },
     pick: 'cycle', cycle: ['hum', 'knell', 'great', 'hours', 'crack', 'knell', 'great'],
   },
@@ -55,7 +55,7 @@ const ELITES = [['bellringer'], ['warden', 'warden'], ['bellringer', 'wisp']];
 
 /** The enemy keys for a room, by its kind and how deep in the road it lies (row 0 is the start). */
 export function encounterFor(kind, row, random) {
-  if (kind === 'boss') return ['wisp', 'bell', 'wisp'];
+  if (kind === 'boss') return ['moth', 'bell', 'wisp'];
   if (kind === 'elite') return random.pickOne(ELITES);
   return random.pickOne(row < 3 ? EARLY : LATE);
 }

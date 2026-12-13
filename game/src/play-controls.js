@@ -6,7 +6,7 @@ import { reachableRooms } from './run-map.js';
 import { cardNeedsTarget, endingWouldWasteEnergy } from './combat-turn.js';
 import { cardStats } from './card-library.js';
 import { drawCard } from './render-cards.js';
-import { HAND_CARD_W, HAND_CARD_H } from './hand-layout.js';
+import { HAND_CARD_W } from './hand-layout.js';
 import { fighterCentre } from './render-combat.js';
 import { regionAt } from './input.js';
 import { freshRunSeed } from './seeded-random.js';
@@ -197,5 +197,3 @@ export function createPlayControls(holder, layout, fx, sound) {
 
   return { view, perform, handleKey, handlePointer, track, keepAimValid, wouldWaste: () => endingWouldWasteEnergy(holder.game.combat) };
 }
-
-export const HAND_CARD_SIZE = { w: HAND_CARD_W, h: HAND_CARD_H };

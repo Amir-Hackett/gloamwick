@@ -66,7 +66,9 @@ function drawBackdrop(ctx, t) {
   ctx.fillRect(0, GROUND_Y, VIEW.width, 4);
 }
 
-export function drawTopBar(ctx, game) {
+const CHARM_ICONS = { lantern: ['wick', '#ffcf5a'], snuffer: ['hush', '#c9a45c'], seal: ['shield', '#6fb6ff'], pouch: ['flame', '#ff8a3d'], jar: ['heart', '#6fe08f'], clapper: ['boss', '#e8c04a'], vial: ['hush', '#8fb3ff'], ironwick: ['wick', '#b9c0cc'], hourglass: ['draw', '#c99bff'], coin: ['coin', '#ffcf5a'] };
+
+export function drawTopBar(ctx, game, hits = []) {
   const run = game.run;
   const combat = game.combat;
   const hp = combat ? combat.player.hp : run.hp;
@@ -83,9 +85,28 @@ export function drawTopBar(ctx, game) {
     ctx.arc(cx, 36, 13, 0, Math.PI * 2);
     ctx.fillStyle = '#3a2f52';
     ctx.fill();
-    drawIcon(ctx, 'rite', cx, 36, 16, ['#ffcf5a', '#ff8a3d', '#6fb6ff', '#6fe08f', '#c99bff', '#ff6b6b'][index]);
+    const [icon, color] = CHARM_ICONS[charm.glyph];
+    drawIcon(ctx, icon, cx, 36, 18, color);
+    hits.push({ x: cx - 14, y: 22, w: 28, h: 28, action: 'tip', tip: `${charm.name}: ${charm.text}` });
   });
   drawMapStrip(ctx, run, 422, 8, 850, 56);
+  const room = run.roomId === null ? null : run.map.nodes[run.roomId];
+  outlinedText(ctx, room ? `Room ${room.row + 1} of 10` : 'The road begins', 1262, 78, 15, COLORS.gold, 'right', 3);
+}
+
+/** What an enemy's intent means, for its hover tooltip. */
+function intentTip(enemy, intent) {
+  if (!intent) return enemy.name;
+  const words = {
+    attack: `${enemy.name} will attack for ${intent.value}.`,
+    block: `${enemy.name} will gain ${intent.value} Block.`,
+    buff: `${enemy.name} will gain Rage: every hit deals more.`,
+    hush: `${enemy.name} will Hush you: you deal 25% less.`,
+    crack: `${enemy.name} will Crack you: you take 50% more.`,
+    charge: `Charging a ${intent.value} blow! Deal ${intent.breakNeeded - intent.breakDealt} more this turn to Break it.`,
+    dazed: `${enemy.name} is Broken and loses its turn.`,
+  };
+  return words[intent.icon];
 }
 
 function drawStatuses(ctx, fighter, x, y) {
@@ -140,8 +161,9 @@ function drawIntentBadge(ctx, enemy, player, x, y, t) {
 export function drawCombatScene(ctx, game, view, t, fx, hits) {
   const combat = game.combat;
   drawBackdrop(ctx, t);
-  drawTopBar(ctx, game);
-  outlinedText(ctx, `Turn ${combat.turn}`, 20, 86, 18, COLORS.muted, 'left', 3);
+  drawTopBar(ctx, game, hits);
+  outlinedText(ctx, `GLOAMWICK  ·  Turn ${combat.turn}`, 20, 86, 18, COLORS.muted, 'left', 3);
+  plainText(ctx, 'Drag a card onto an enemy, or press 1-9  ·  Tab: aim  ·  D: deck', 640, 86, 14, 'rgba(200,185,225,0.75)', 'center', 'normal');
   // Keeper
   const px = PLAYER_X + fx.shakeOffset('player');
   drawKeeper(ctx, px, GROUND_Y, t);
@@ -169,7 +191,7 @@ export function drawCombatScene(ctx, game, view, t, fx, hits) {
     drawHealth(ctx, enemy, x, GROUND_Y + 14, 128);
     outlinedText(ctx, enemy.name, x, GROUND_Y + 44, 15, enemy.elite || enemy.boss ? '#ff9ad0' : COLORS.muted, 'center', 3);
     drawStatuses(ctx, enemy, x, GROUND_Y + 72);
-    hits.push({ x: x - 75, y: head - 20, w: 150, h: GROUND_Y - head + 40, action: `aim:${enemy.slot}` });
+    hits.push({ x: x - 75, y: head - 64, w: 150, h: GROUND_Y - head + 84, action: `aim:${enemy.slot}`, tip: intentTip(enemy, describeIntent(enemy, combat.player)) });
   }
   // Energy orb
   const energy = combat.energy;

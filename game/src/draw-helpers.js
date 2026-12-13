@@ -80,6 +80,18 @@ export function wrapLines(ctx, text, width) {
   return lines;
 }
 
+/** A small dark box of explanation text beside the pointer, kept on screen. */
+export function drawTooltip(ctx, text, px, py) {
+  setFont(ctx, 15, 'normal');
+  const lines = wrapLines(ctx, text, 260);
+  const w = Math.max(...lines.map((line) => ctx.measureText(line).width)) + 20;
+  const h = lines.length * 20 + 14;
+  const x = Math.min(VIEW.width - w - 6, px + 16);
+  const y = Math.min(VIEW.height - h - 6, py + 18);
+  panel(ctx, x, y, w, h, 'rgba(13,11,20,0.96)', COLORS.gold, 8);
+  lines.forEach((line, index) => plainText(ctx, line, x + 10, y + 17 + index * 20, 15, COLORS.ink, 'left', 'normal'));
+}
+
 export function bar(ctx, x, y, w, h, share, color, back = '#2b2238') {
   roundRect(ctx, x, y, w, h, h / 2);
   ctx.fillStyle = back;

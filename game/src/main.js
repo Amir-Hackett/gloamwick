@@ -6,8 +6,8 @@
 // holds the frame still; &lift=I lifts hand card I; &deck=1 opens the deck view.
 import { createGame } from './run-state.js';
 import { freshRunSeed } from './seeded-random.js';
-import { VIEW, COLORS, outlinedText } from './draw-helpers.js';
-import { createInput } from './input.js';
+import { VIEW, COLORS, drawTooltip } from './draw-helpers.js';
+import { createInput, regionAt } from './input.js';
 import { createSound } from './sound.js';
 import { createHandLayout } from './hand-layout.js';
 import { createDamageNumbers } from './damage-numbers.js';
@@ -159,9 +159,8 @@ function runLoop() {
     if (game.combat && game.screen === 'combat') layout.update(game.combat.piles.hand, dt, controls.view.liftedUid, controls.view.drag);
     fx.update(dt);
     hits = drawFrame(now / 1000);
-    if (controls.view.drag && game.screen === 'combat') {
-      outlinedText(ctx, '', 0, 0, 1);
-    }
+    const hovered = regionAt(hits, input.pointer.x, input.pointer.y);
+    if (hovered && hovered.tip && !controls.view.drag) drawTooltip(ctx, hovered.tip, input.pointer.x, input.pointer.y);
     announce();
   }
   requestAnimationFrame(frame);

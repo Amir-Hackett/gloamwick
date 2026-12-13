@@ -14,7 +14,7 @@ export const HAND_SIZE = 5;
 
 function createEnemy(key, slot, row, random) {
   const def = ENEMIES[key];
-  const hp = random.intBetween(def.hp[0], def.hp[1]) + (def.boss ? 0 : Math.floor(row * 1.5));
+  const hp = random.intBetween(def.hp[0], def.hp[1]) + (row >= 9 ? 0 : Math.floor(row * 1.2));
   return {
     ...createFighter(hp, hp),
     key, slot, name: def.name, body: def.body, color: def.color, elite: Boolean(def.elite), boss: Boolean(def.boss),
