@@ -45,12 +45,16 @@ export function createPlayControls(holder, layout, fx, sound) {
         flight = { from: { x: spot.x, y: spot.y }, to: fighterCentre(before, target), stats };
       }
     }
+    const turnBefore = before ? before.turn : 0;
     const changed = dispatchAction(game, action);
     if (!changed) return false;
+    const turnEnded = before && (before.turn !== turnBefore || before.phase === 'lost');
+    if (turnEnded) fx.banner('Enemy turn', 0, '#ff8a7a');
     if (before && before.events.length) {
       fx.spawnFromEvents(before.events, (target) => fighterCentre(before, target));
       before.events = [];
     }
+    if (turnEnded && before.phase === 'player') fx.banner(`Your turn ${before.turn}`, fx.lastDelay() + 0.5, '#ffcf5a');
     if (flight && flight.to) {
       const to = { x: flight.to.x - 60, y: flight.to.y - 80 };
       fx.snapCard(flight.from, to, (ctx, x, y, scale) => drawCard(ctx, flight.stats, x, y, HAND_CARD_W * scale, { lifted: true }));

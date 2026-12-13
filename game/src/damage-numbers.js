@@ -58,6 +58,16 @@ export function createDamageNumbers(sound) {
     }
   }
 
+  /** A wide banner across the middle ("Enemy turn", "Your turn") after `delay` seconds. */
+  function banner(text, delay, color) {
+    floats.push({ delay, age: 0, banner: true, text, color, size: 44 });
+  }
+
+  /** When the last queued effect will have started, in seconds from now. */
+  function lastDelay() {
+    return floats.reduce((most, f) => Math.max(most, f.delay), 0);
+  }
+
   /** A played card flying from its spot in the hand to its target, drawn by `drawFace`. */
   function snapCard(from, to, drawFace) {
     flights.push({ from, to, age: 0, drawFace });
@@ -106,6 +116,15 @@ export function createDamageNumbers(sound) {
     for (const f of floats) {
       if (f.delay > 0) continue;
       const t = f.age / FLOAT_LIFE;
+      if (f.banner) {
+        ctx.save();
+        ctx.globalAlpha = t < 0.15 ? t / 0.15 : t > 0.6 ? Math.max(0, 1 - (t - 0.6) / 0.4) : 1;
+        ctx.fillStyle = 'rgba(8,6,12,0.7)';
+        ctx.fillRect(0, 300, 1280, 76);
+        outlinedText(ctx, f.text, 640 + (1 - Math.min(1, t * 5)) * -80, 339, f.size, f.color, 'center', 6);
+        ctx.restore();
+        continue;
+      }
       const pop = f.age < 0.12 ? 0.6 + (f.age / 0.12) * 0.7 : f.age < 0.22 ? 1.3 - ((f.age - 0.12) / 0.1) * 0.3 : 1;
       ctx.save();
       ctx.globalAlpha = t > 0.7 ? Math.max(0, 1 - (t - 0.7) / 0.3) : 1;
@@ -128,5 +147,5 @@ export function createDamageNumbers(sound) {
     screenShake = 0;
   }
 
-  return { spawnFromEvents, snapCard, update, draw, shakeOffset, screenOffset, busy, clear };
+  return { spawnFromEvents, snapCard, banner, lastDelay, update, draw, shakeOffset, screenOffset, busy, clear };
 }
